@@ -3,7 +3,16 @@ from time import sleep
 import random #im feeling random today
 import os
 import streamlit as st
+from supabase import create_client
 
+if "supabase" not in st.session_state:
+    st.session_state.supabase = create_client(
+        st.secrets["connections"]["supabase"]["SUPABASE_URL"],
+        st.secrets["connections"]["supabase"]["SUPABASE_KEY"]
+    )
+
+supabase = st.session_state.supabase
+st.write("Supabase connection initialized!")
 
 
 # hiya
